@@ -104,6 +104,13 @@
       title: "四类苏丹卡卡面（语山chen 视频画面）",
       url: "https://www.bilibili.com/video/BV1py7pzYERQ/",
       note: "纵欲、奢靡、征服、杀戮四张金色卡面从视频的「苏丹卡一共 28 张」画面中局部截取，只用于帮助识别卡牌类型；图片版权归游戏权利方所有。"
+    },
+    {
+      id: "bwiki-character-cards",
+      type: "图片来源",
+      title: "BWIKI 苏丹的游戏 Wiki：角色卡面图",
+      url: "https://wiki.biligame.com/sultansgame/角色",
+      note: "46 个人物条目对应的 48 张角色卡（三妖精各一张），取自 BWIKI 各角色页面的「无背景」卡面图，转为 WebP 后用于人物详情页，帮助认出角色；图片版权归游戏权利方所有。"
     }
   ];
 })();
