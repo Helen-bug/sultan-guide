@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c1920">
+  <meta name="description" content="《苏丹的游戏》考研级攻略的离线查阅手册：规则、资源、人物、支线、消卡速查与结局路线。">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://helen-bug.github.io/sultan-guide/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="《苏丹的游戏》攻略手册">
+  <meta property="og:title" content="《苏丹的游戏》攻略手册">
+  <meta property="og:description" content="规则、资源、人物、支线、消卡与结局，一本可以直接查的《苏丹的游戏》攻略手册。">
+  <meta property="og:image" content="https://helen-bug.github.io/sultan-guide/assets/img/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>苏丹的游戏 · 攻略手册</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="data/foundation.js"></script>
+  <script defer src="data/characters-a.js"></script>
+  <script defer src="data/characters-b.js"></script>
+  <script defer src="data/events.js"></script>
+  <script defer src="data/endings.js"></script>
+  <script defer src="data/shop.js"></script>
+  <script defer src="data/cards.js"></script>
+  <script defer src="data/reference.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="site">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <a class="brand" href="#/home" aria-label="苏丹的游戏攻略手册首页">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M32 4 38.5 18 32 32 25.5 18Z"/><path d="M32 32 45.5 25.5 60 32 45.5 38.5Z"/><path d="M32 32 38.5 46 32 60 25.5 46Z"/><path d="M32 32 18.5 38.5 4 32 18.5 25.5Z"/><circle cx="32" cy="32" r="4.2"/><path d="M23 20 15 12M41 20l8-8M41 44l8 8M23 44l-8 8"/>
+          </svg>
+        </span>
+        <span class="brand-text"><small>一款游戏 · 一本手册</small><strong>苏丹的游戏</strong><em>攻略查录</em></span>
+      </a>
+      <nav class="side-nav" id="sideNav" aria-label="章节与分类"></nav>
+      <div class="sidebar-bottom"><span>✦</span><small>与视频无关的阅读顺序<br>按你此刻的问题查</small></div>
+    </aside>
+    <div class="drawer-scrim" id="drawerScrim"></div>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-btn" id="mobileMenu" type="button" aria-label="打开导航" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
+          </button>
+          <a class="topbar-brand" href="#/home">苏丹的游戏 <span>攻略手册</span></a>
+        </div>
+        <button class="top-search" id="openSearch" type="button" data-open-search>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7"/><path d="m16.2 16.2 4.8 4.8"/></svg>
+          <span>搜人物、支线、卡牌或关键词…</span><kbd>/</kbd>
+        </button>
+        <a class="top-my" href="#/my" title="我的速查">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3.5h12v18L12 17l-6 4.5z"/></svg>
+          <span>我的速查</span>
+        </a>
+        <button class="mobile-search" id="mobileSearch" type="button" aria-label="搜索">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7"/><path d="m16.2 16.2 4.8 4.8"/></svg>
+        </button>
+      </header>
+      <main id="main" tabindex="-1"></main>
+      <footer class="site-footer">
+        <p>非官方攻略 · 游戏画面与角色版权归原权利方所有</p>
+        <a href="#/about">来源与版权</a>
+      </footer>
+    </div>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="图片预览">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" data-close-lightbox aria-label="关闭大图">✕</button>
+      <img id="lightboxImg" alt="">
+      <p id="lightboxCaption"></p>
+    </div>
+  </dialog>
+
+  <div class="search-modal" id="searchModal" hidden role="dialog" aria-modal="true" aria-labelledby="searchLabel">
+    <div class="search-sheet" role="document">
+      <div class="search-head">
+        <div><span class="eyebrow gold">全站搜索</span><h2 id="searchLabel">搜索手册</h2></div>
+        <button class="round-btn" type="button" data-close-search aria-label="关闭搜索">✕</button>
+      </div>
+      <label class="search-field" for="searchInput">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="7"/><path d="m16.2 16.2 4.8 4.8"/></svg>
+        <input id="searchInput" type="search" placeholder="比如：梅姬、卡折不掉、猜忌、屠龙…" autocomplete="off" spellcheck="false">
+      </label>
+      <div class="search-meta" id="searchMeta"></div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-keyhint"><kbd>↑</kbd><kbd>↓</kbd> 选择 <span>·</span> <kbd>Enter</kbd> 打开 <span>·</span> <kbd>Esc</kbd> 关闭</div>
+    </div>
+  </div>
+</body>
+</html>
