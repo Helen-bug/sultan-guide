@@ -219,12 +219,12 @@
   }
   function figureHTML(media, extraClass = "") {
     if (!media) return "";
-    const caption = [media.caption, media.credit].filter(Boolean).join(" · ");
+    const caption = media.caption || "";
     return `<figure class="article-figure ${extraClass}">
       <button class="zoom-image" type="button" data-zoom="${esc(media.src)}" data-zoom-alt="${esc(media.alt)}" data-zoom-caption="${esc(caption)}" aria-label="放大查看：${esc(media.alt)}">
         <img src="${esc(media.src)}" alt="${esc(media.alt)}" decoding="async">
       </button>
-      <figcaption><span>${esc(media.caption || "")}</span>${media.credit ? `<small>${esc(media.credit)}</small>` : ""}</figcaption>
+      <figcaption><span>${esc(media.caption || "")}</span></figcaption>
     </figure>`;
   }
   function articleCard(a) {
@@ -287,7 +287,6 @@
       src: "assets/img/shop-banner.webp",
       alt: "《苏丹的游戏》命运商店界面：钻石般的友谊、绣娘的报恩、血浓于水、最后的酒肉朋友、被选中的人等项目与对应人物卡。",
       caption: "命运商店里的项目会同时给出效果说明和需要激活的角色。",
-      credit: "图片：Steam 商店公开截图"
     } : null;
     const intro = {
       basics: "这一组说明游戏规则、界面和通关条件。",
@@ -397,12 +396,10 @@
     return `<div class="page search-page"><header class="page-header"><div class="eyebrow">搜索</div><h1>搜整个手册</h1><form id="searchPageForm" class="search-page-form" role="search"><label>${icon("search")}<input id="searchPageInput" type="search" name="q" value="${esc(q)}" placeholder="人物、支线、卡牌或问题" autocomplete="off" aria-label="搜索手册"><button class="btn btn-wine" type="submit">搜索</button></label></form></header><div id="searchPageResults">${fullSearchResults(q)}</div></div>`;
   }
   function renderAbout() {
-    const grouped = {};
-    for (const s of D.sources) (grouped[s.type] ||= []).push(s);
-    return `<div class="page about-page"><header class="page-header"><div class="eyebrow">资料与校对说明</div><h1>这是一本什么手册</h1><p class="page-lede">它根据一条完整的新手视频整理，但目标不是让你回去看视频。它把内容重新拆开、查错、补全，做成可以直接读的攻略手册。</p></header>
-      <div class="about-layout"><div class="about-copy prose-copy"><h2>内容从哪里来</h2><p>主来源是 B 站 UP 主<strong>语山chen</strong> 的《【苏丹的游戏】考研级攻略，新手必看！》。视频发布于 2025 年 5 月 30 日，覆盖玩法与操作、资源、队友、养成、声望、消卡、结局、命运商店和实用技巧。手册沿用它的核心建议与路线判断，同时重新组织了章节。</p><h2>图片与版权</h2><p>本站是<strong>非官方攻略</strong>。游戏画面、角色和美术素材版权归<strong>双头龙工作室（Double Cross）</strong>及发行方 <strong>2P Games</strong> 所有。首页主视觉、界面说明图和命运商店页横幅取自 Steam 商店公开截图与头图；四类苏丹卡卡面从语山chen 视频的公开展示画面中局部截取；人物详情页的 48 张角色卡面来自 BWIKI 苏丹的游戏 Wiki 各角色页面的「无背景」图，都是为了让读者认出角色。人物剧情图根据本站条目和公开资料中的事件名整理，只画关键节点；事件时机、顺序和选项仍以游戏内说明为准。这些素材均用于说明游戏界面与机制，不表示官方认可；如权利方要求，我们会移除对应图片。</p><h2>为什么没有视频时间点</h2><p>你需要的是一个能独立查答案的网站，不是一个跳回视频的目录。因此网站里没有逐条时间戳、没有回看链接，也不展示口播逐字稿。时间点只留在内部校对过程里，对读者没有用处。</p><h2>怎么处理口误和旧版本</h2><p>先按视频的全部内容建立清单，再把同一个人名、卡名、结局名统一成游戏里的写法；明显的听写错误直接改正。视频没讲清但查不到的地方，写「以游戏内说明为准」；视频当时的路线和后续版本不同的地方，双方都保留并注明差异。来自公开资料的补充会标注来源，不混成视频原话。</p><h2>哪些地方要自己再确认</h2><p>游戏会更新，事件条件、数值与别名可能变化；本手册更新于 2026-12-20，主来源视频则更早。重要操作前，请以游戏内事件上的金手指和最新说明为准，尤其是精确的属性阈值、某些角色的版本分支、命运商店解锁条件。手册中的数字用于帮你判断方向，不代替游戏里的实际提示。</p><h2>离线与隐私</h2><p>所有页面、样式和搜索都在本机运行，不请求外部字体、统计脚本或 API；只有点击来源链接时才会离开本站。收藏、已读、最近查看保存在当前浏览器的 localStorage 中，不会上传。</p></div>
-        <aside class="about-facts"><div class="aside-card"><span class="eyebrow">这本手册</span><p><b>${D.articles.length}</b> 个条目<br><b>${D.cards.methods.length}</b> 条消卡思路<br><b>${D.glossary.length}</b> 个术语<br><b>${D.sources.length}</b> 个资料来源</p><span class="about-updated">最近整理：${D.meta.updated}</span></div><div class="aside-card aside-note"><span class="aside-mark">✦</span><p>发现说法和游戏实际不一样？<br>以游戏内事件说明为准，把本站当作查路的向导。</p></div></aside></div>
-      <section class="source-section"><div class="section-head"><div><span class="eyebrow">Sources</span><h2>来源与核对资料</h2></div></div>${Object.entries(grouped).map(([type, arr]) => `<div class="source-group"><h3>${esc(type)}</h3>${arr.map((s) => `<article class="source-item"><div class="source-item-head"><h4>${esc(s.title)}</h4>${s.author ? `<span>${esc(s.author)}${s.date ? ` · ${esc(s.date)}` : ""}</span>` : ""}</div><p>${esc(s.note)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url)} ${icon("globe")}</a></article>`).join("")}</div>`).join("")}</section></div>`;
+    return `<div class="page about-page"><header class="page-header"><div class="eyebrow">关于本站</div><h1>这是一本什么手册</h1></header>
+      <div class="about-layout"><div class="about-copy prose-copy"><h2>内容从哪里来</h2><p>主来源是 B 站 UP 主<strong>语山chen</strong> 的《【苏丹的游戏】考研级攻略，新手必看！》。视频发布于 2025 年 5 月 30 日，覆盖玩法与操作、资源、队友、养成、声望、消卡、结局、命运商店和实用技巧。手册沿用它的核心建议与路线判断，同时重新组织了章节。本网站由<strong>城主Helen</strong>制作。</p><h2>图片与版权</h2><p>本站是<strong>非官方攻略</strong>。游戏画面、角色和美术素材版权归<strong>双头龙工作室（Double Cross）</strong>及发行方 <strong>2P Games</strong> 所有。人物剧情图根据本站条目和公开资料中的事件名整理，只画关键节点；事件时机、顺序和选项仍以游戏内说明为准。这些素材均用于说明游戏界面与机制，不表示官方认可；如权利方要求，我们会移除对应图片。</p><h2>哪些地方要自己再确认</h2><p>游戏会更新，事件条件、数值与别名可能变化；本手册更新于 2026-12-20，主来源视频则更早。重要操作前，请以游戏内事件上的金手指和最新说明为准，尤其是精确的属性阈值、某些角色的版本分支、命运商店解锁条件。手册中的数字用于帮你判断方向，不代替游戏里的实际提示。</p></div>
+        <aside class="about-facts"><div class="aside-card"><span class="eyebrow">这本手册</span><p><b>${D.articles.length}</b> 个条目<br><b>${D.cards.methods.length}</b> 条消卡思路<br><b>${D.glossary.length}</b> 个术语</p><span class="about-updated">最近整理：${D.meta.updated}</span></div><div class="aside-card aside-note"><span class="aside-mark">✦</span><p>发现说法和游戏实际不一样？<br>以游戏内事件说明为准，把本站当作查路的向导。</p></div></aside></div>
+      </div>`;
   }
   function renderNotFound(msg = "页面不存在") {
     return `<div class="page notfound"><span class="notfound-mark">✦</span><h1>${esc(msg)}</h1><p>链接可能已经失效，或者条目名称有变化。可以通过搜索查找，或返回首页。</p><div class="endcap-actions"><button class="btn btn-wine" type="button" data-open-search>${icon("search")}打开搜索</button><a class="btn btn-quiet" href="#/home">返回首页 ${icon("arrow")}</a></div></div>`;
@@ -422,7 +419,7 @@
     else if (r.parts[0] === "glossary") { html = renderGlossary(r.params); active = "glossary"; title = "术语表 · " + D.meta.shortTitle; }
     else if (r.parts[0] === "my") { html = renderMy(); active = "my"; title = "我的速查 · " + D.meta.shortTitle; }
     else if (r.parts[0] === "search") { html = renderSearch(r.params); title = "搜索 · " + D.meta.shortTitle; }
-    else if (r.parts[0] === "about") { html = renderAbout(); active = "about"; title = "资料说明 · " + D.meta.shortTitle; }
+    else if (r.parts[0] === "about") { html = renderAbout(); active = "about"; title = "关于本站 · " + D.meta.shortTitle; }
     else html = renderNotFound();
     buildNav(active); main.innerHTML = html; document.title = title; bindPage(r); window.scrollTo(0, 0); main.focus({ preventScroll: true });
   }
